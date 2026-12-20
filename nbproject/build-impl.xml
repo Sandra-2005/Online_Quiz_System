@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+   *** GENERATED FROM project.xml - DO NOT EDIT  ***
+   *** EDIT ../build.xml INSTEAD ***
+-->
+<project basedir=".." default="default" name="OnlineQuizSystem">
+
+    <property file="nbproject/private/private.properties"/>
+    <property file="nbproject/project.properties"/>
+
+    <path id="run.classpath.path">
+        <pathelement location="${build.classes.dir}"/>
+    </path>
+
+    <!-- ===================== init ===================== -->
+    <target name="-init-private">
+        <fail unless="src.dir">src.dir must be set in project.properties</fail>
+        <fail unless="build.dir">build.dir must be set in project.properties</fail>
+        <fail unless="main.class">main.class must be set in project.properties</fail>
+    </target>
+
+    <target name="-init-project" depends="-init-private">
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="init" depends="-init-project" description="Create the build directories."/>
+
+    <target name="deps" depends="init" description="Resolve library dependencies."/>
+
+    <!-- ===================== compile ===================== -->
+    <target name="compile" depends="deps" description="Compile the project sources.">
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               debug="true"
+               includeantruntime="false"
+               deprecation="${javac.deprecation}"
+               classpath="${javac.classpath}">
+            <compilerarg line="${javac.compilerargs}"/>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="${build.classes.excludes}"/>
+        </copy>
+    </target>
+
+    <!-- ===================== jar ===================== -->
+    <target name="jar" depends="compile" description="Build the JAR file.">
+        <jar destfile="${dist.jar}" compress="${jar.compress}" manifest="${manifest.file}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+            <fileset dir="${build.classes.dir}"/>
+        </jar>
+    </target>
+
+    <target name="build" depends="jar" description="Build the project."/>
+
+    <target name="clean" description="Clean the build outputs.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="rebuild" depends="clean,build" description="Clean and build the project."/>
+
+    <!-- ===================== run ===================== -->
+    <target name="run" depends="compile" description="Run the project.">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+            </classpath>
+            <jvmarg line="${run.jvmargs}"/>
+        </java>
+    </target>
+
+    <!-- ===================== javadoc ===================== -->
+    <target name="javadoc" depends="init" description="Build the Javadoc documentation.">
+        <mkdir dir="${dist.javadoc.dir}"/>
+        <javadoc destdir="${dist.javadoc.dir}"
+                 sourcepath="${src.dir}"
+                 encoding="${source.encoding}"
+                 author="${javadoc.author}"
+                 version="${javadoc.version}"
+                 use="${javadoc.use}"
+                 windowtitle="${javadoc.windowtitle}"
+                 additionalparam="${javadoc.additionalparam}"
+                 classpath="${javac.classpath}">
+            <fileset dir="${src.dir}" includes="**/*.java"/>
+        </javadoc>
+    </target>
+
+    <!-- ===================== test ===================== -->
+    <target name="test" depends="init" description="Run the project tests (none in this project).">
+        <echo message="This project has no unit tests."/>
+    </target>
+
+    <target name="default" depends="build" description="Default target."/>
+
+</project>
