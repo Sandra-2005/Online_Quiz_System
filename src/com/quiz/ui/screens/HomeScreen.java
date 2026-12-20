@@ -15,7 +15,6 @@ import com.quiz.ui.components.ShadowCard;
 import com.quiz.ui.theme.Theme;
 
 import javax.swing.Box;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
